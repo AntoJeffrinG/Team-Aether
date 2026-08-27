@@ -1,0 +1,61 @@
+{
+  "conversation_id": "conv_00124",
+  "learner_id": "user_001",
+  "timestamp": "2026-08-27T14:30:00+05:30",
+
+  "intent": {
+    "type": "goal_definition",
+    "confidence": 0.96
+  },
+
+  "goal": {
+    "raw_text": "I want to become an AI Engineer within 6 months",
+    "normalized_goal": "AI Engineer",
+    "timeline_months": 6,
+    "confidence": 0.93
+  },
+
+  "skills": [
+    {
+      "name": "Python",
+      "mentioned_level": "strong",
+      "level_score": null,
+      "source": "self_report",
+      "confidence": 0.86
+    },
+    {
+      "name": "SQL",
+      "mentioned_level": "basic",
+      "level_score": null,
+      "source": "self_report",
+      "confidence": 0.82
+    }
+  ],
+
+  "experience": {
+    "education": "CSE student",
+    "experience_level": "student",
+    "confidence": 0.91
+  },
+
+  "preferences": {
+    "learning_style": "hands_on",
+    "content_preference": [
+      "projects",
+      "interactive"
+    ],
+    "confidence": 0.78
+  },
+
+  "constraints": {
+    "available_hours_per_week": 8,
+    "deadline": null,
+    "confidence": 0.73
+  },
+
+  "user_feedback": [],
+
+  "uncertainties": [],
+
+  "clarification_required": false
+}
