@@ -10,10 +10,19 @@ from app.services.evidence_service import EvidenceService
 from app.services.skill_state_service import SkillStateService
 from app.services.uncertainty_service import UncertaintyService
 
+from app.repositories.learner_state_repository import (
+    LearnerStateRepository,
+)
+
 
 class LearnerUpdateService:
 
-    def __init__(self):
+    def __init__(
+        self,
+        repository: LearnerStateRepository | None = None,
+    ):
+
+        self.repository = repository
 
         self.evidence_adapter = (
             AnswerEvidenceAdapter()
@@ -30,7 +39,6 @@ class LearnerUpdateService:
         self.uncertainty_service = (
             UncertaintyService()
         )
-        
 
     # ==================================================
     # UPDATE LEARNER AFTER DIAGNOSTIC
@@ -39,7 +47,7 @@ class LearnerUpdateService:
     def update_from_diagnostic(
         self,
         evaluation: AnswerEvaluation,
-        existing_evidence: list[Evidence],
+        existing_evidence: list[Evidence] | None = None,
         previous_skill_state: SkillState | None = None,
     ) -> tuple[
         Evidence,
@@ -49,6 +57,45 @@ class LearnerUpdateService:
 
         # ------------------------------------------
         # STEP 1
+        # Retrieve persisted learner state
+        # ------------------------------------------
+
+        if self.repository is not None:
+
+            stored_evidence = (
+                self.repository.get_evidence(
+                    evaluation.learner_id
+                )
+            )
+
+            stored_skill_state = (
+                self.repository.get_skill_state(
+                    evaluation.learner_id,
+                    evaluation.skill_id,
+                )
+            )
+
+            # Repository state takes precedence when
+            # available.
+
+            if stored_evidence:
+                existing_evidence = stored_evidence
+
+            if stored_skill_state is not None:
+                previous_skill_state = (
+                    stored_skill_state
+                )
+
+        # ------------------------------------------
+        # STEP 2
+        # Normalize evidence input
+        # ------------------------------------------
+
+        if existing_evidence is None:
+            existing_evidence = []
+
+        # ------------------------------------------
+        # STEP 3
         # Convert answer evaluation into evidence
         # ------------------------------------------
 
@@ -59,8 +106,8 @@ class LearnerUpdateService:
         )
 
         # ------------------------------------------
-        # STEP 2
-        # Add new evidence to learner's evidence
+        # STEP 4
+        # Add new evidence
         # ------------------------------------------
 
         all_evidence = [
@@ -69,7 +116,7 @@ class LearnerUpdateService:
         ]
 
         # ------------------------------------------
-        # STEP 3
+        # STEP 5
         # Aggregate evidence
         # ------------------------------------------
 
@@ -81,7 +128,7 @@ class LearnerUpdateService:
         )
 
         # ------------------------------------------
-        # STEP 4
+        # STEP 6
         # Build updated skill state
         # ------------------------------------------
 
@@ -101,7 +148,7 @@ class LearnerUpdateService:
         )
 
         # ------------------------------------------
-        # STEP 5
+        # STEP 7
         # Recalculate uncertainty
         # ------------------------------------------
 
@@ -111,6 +158,32 @@ class LearnerUpdateService:
                 evidence=all_evidence,
             )
         )
+
+        # ------------------------------------------
+        # STEP 8
+        # Persist updated learner intelligence
+        # ------------------------------------------
+
+        if self.repository is not None:
+
+            self.repository.save_evidence(
+                new_evidence
+            )
+
+            self.repository.save_skill_state(
+                evaluation.learner_id,
+                updated_skill_state,
+            )
+
+            self.repository.save_uncertainty(
+                evaluation.learner_id,
+                updated_uncertainty,
+            )
+
+        # ------------------------------------------
+        # STEP 9
+        # Return intelligence result
+        # ------------------------------------------
 
         return (
             new_evidence,
