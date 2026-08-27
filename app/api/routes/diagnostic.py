@@ -17,6 +17,10 @@ from app.services.diagnostic_decision_service import (
     DiagnosticDecisionService,
 )
 
+from app.repositories.repository_instance import (
+    learner_state_repository,
+)
+
 
 router = APIRouter(
     prefix="/learner/diagnostic",
@@ -38,6 +42,8 @@ def submit_diagnostic_answer(
 
         Learner Answer
               ↓
+        Load Learner State
+              ↓
         Answer Evaluation
               ↓
         Evidence Creation
@@ -48,13 +54,32 @@ def submit_diagnostic_answer(
               ↓
         Uncertainty Update
               ↓
+        Persist Learner State
+              ↓
         Diagnostic Decision
               ↓
         Intelligence Response
     """
 
     # ==================================================
-    # STEP 1 — EVALUATE LEARNER ANSWER
+    # STEP 1 — LOAD LEARNER STATE
+    # ==================================================
+
+    stored_evidence = (
+        learner_state_repository.get_evidence(
+            request.learner_id
+        )
+    )
+
+    stored_skill_state = (
+        learner_state_repository.get_skill_state(
+            request.learner_id,
+            request.question.skill_id,
+        )
+    )
+
+    # ==================================================
+    # STEP 2 — EVALUATE LEARNER ANSWER
     # ==================================================
 
     evaluator = AnswerEvaluationService()
@@ -66,10 +91,12 @@ def submit_diagnostic_answer(
     )
 
     # ==================================================
-    # STEP 2 — UPDATE LEARNER INTELLIGENCE
+    # STEP 3 — UPDATE LEARNER INTELLIGENCE
     # ==================================================
 
-    updater = LearnerUpdateService()
+    updater = LearnerUpdateService(
+        repository=learner_state_repository,
+    )
 
     (
         new_evidence,
@@ -77,12 +104,12 @@ def submit_diagnostic_answer(
         updated_uncertainty,
     ) = updater.update_from_diagnostic(
         evaluation=evaluation,
-        existing_evidence=request.existing_evidence,
-        previous_skill_state=request.previous_skill_state,
+        existing_evidence=stored_evidence,
+        previous_skill_state=stored_skill_state,
     )
 
     # ==================================================
-    # STEP 3 — MAKE DIAGNOSTIC DECISION
+    # STEP 4 — MAKE DIAGNOSTIC DECISION
     # ==================================================
 
     decision_service = DiagnosticDecisionService()
@@ -93,15 +120,17 @@ def submit_diagnostic_answer(
     )
 
     # ==================================================
-    # STEP 4 — EXTRACT DECISION
+    # STEP 5 — EXTRACT DECISION
     # ==================================================
 
-    next_action = decision.decision.value
+    next_action = (
+        decision.decision.value
+    )
 
     message = decision.reason
 
     # ==================================================
-    # STEP 5 — RETURN INTELLIGENCE RESULT
+    # STEP 6 — RETURN INTELLIGENCE RESULT
     # ==================================================
 
     return DiagnosticAnswerResponse(
