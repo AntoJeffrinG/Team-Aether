@@ -1,0 +1,31 @@
+:root{
+  --color-deep: #0B1220;
+  --color-graphite: #1F2933;
+  --color-slate: #4B5563;
+  --color-mist: #E6E9EE;
+  --color-paper: #FBFCFE;
+  --accent: #48C6D6;
+  --accent-2: #6DD3E0;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; color:var(--color-graphite); background:var(--color-paper)}
+
+.site-header{padding:20px 28px; display:flex; align-items:center; border-bottom:1px solid var(--color-mist);}
+.brand{display:flex; align-items:center; gap:12px}
+.mark{width:36px; height:36px}
+.wordmark{font-weight:600; font-size:18px; color:var(--color-deep); letter-spacing:0.4px}
+
+.container{max-width:980px; margin:48px auto; padding:0 20px}
+.hero{padding:48px 0}
+.hero h1{font-size:36px; line-height:1.02; margin:0 0 16px; color:var(--color-deep)}
+.support{color:var(--color-slate); font-size:16px; margin:0 0 24px}
+.actions{display:flex; gap:12px}
+.btn{padding:10px 16px; border-radius:8px; border:1px solid transparent; font-weight:600; cursor:pointer}
+.btn.primary{background:var(--accent); color:var(--color-deep)}
+.btn.ghost{background:transparent; color:var(--color-graphite); border:1px solid var(--color-mist)}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important}
+}
