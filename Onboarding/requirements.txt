@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pydantic>=2.0
+pydantic-settings
+python-dotenv
+google-generativeai
+pytest
+pytest-asyncio
+httpx
