@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pydantic>=2.0
+pydantic-settings
+python-dotenv
+sqlalchemy>=2.0
+psycopg2-binary
+asyncpg
+sqlite3-to-mysql; python_version<'0'

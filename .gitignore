@@ -1,0 +1,72 @@
+# General
+# ---------------------------------------------------
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+build/
+dist/
+*.manifest
+*.spec
+pip-wheel-metadata/
+
+# Virtual environments
+venv/
+.env/
+.venv/
+ENV/
+env/
+
+# Environment files (keep secret)
+*.env
+*.env.*
+
+# Test & coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+
+# IDE/editor specific
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*~
+.DS_Store
+
+# Node / npm / Yarn / pnpm
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+yarn.lock
+pnpm-debug.log*
+pnpm-lock.yaml
+.pnp.*
+.cache/
+.parcel-cache/
+
+# Frontend build artifacts (Vite, React)
+/dist/
+/.vite/
+/.cache/
+/.temp/
+public/build/
+
+# Backend log files / sqlite dbs
+*.log
+*.sqlite3
+*.db
+
+# Miscellaneous
+*.bak
+*.tmp
