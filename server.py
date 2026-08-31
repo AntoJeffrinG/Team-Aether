@@ -52,6 +52,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Include additional routers
+from recommend_courses.routes import router as recommend_router
+app.include_router(recommend_router)
+
+
 # ── Clean Component Module Loading ────────────────────────────────────────────
 
 # 1. Onboarding

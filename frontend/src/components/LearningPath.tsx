@@ -5,9 +5,10 @@ import { Clock, ArrowDown, Check, Flag, Sparkles } from 'lucide-react';
 interface LearningPathProps {
   milestones: Milestone[];
   goalTitle: string;
+  onSkillClick: (skillName: string, skillRank: string) => void;
 }
 
-export const LearningPath: React.FC<LearningPathProps> = ({ milestones, goalTitle }) => {
+export const LearningPath: React.FC<LearningPathProps> = ({ milestones, goalTitle, onSkillClick }) => {
   return (
     <div className="relative py-4">
       {/* Start Node */}
@@ -38,7 +39,7 @@ export const LearningPath: React.FC<LearningPathProps> = ({ milestones, goalTitl
               <div className="glass-card p-6 rounded-2xl border border-slate-800/90 hover:border-slate-700/80 transition-all hover:translate-x-1 shadow-lg">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
                   <div className="flex items-center gap-3">
-                    <h4 className="text-lg font-bold text-white tracking-wide group-hover:text-cyan-300 transition-colors">
+                    <h4 className="text-lg font-bold text-white tracking-wide group-hover:text-cyan-300 transition-colors" style={{ cursor: 'pointer' }} onClick={() => onSkillClick(m.skill, `${Math.round(m.target_mastery * 100)}%`)}>
                       {m.skill}
                     </h4>
                   </div>
